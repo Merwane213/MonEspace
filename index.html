@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Espace</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #05070a;
+            --card-bg: rgba(26, 38, 54, 0.7);
+            --primary: #3b82f6;
+            --secondary: #2dd4bf;
+            --accent: #a855f7;
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --success: #10b981;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg);
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(59, 130, 246, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(168, 85, 247, 0.05) 0%, transparent 40%);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 40px 20px;
+            overflow-x: hidden;
+        }
+
+        /* Animation d'entrée */
+        @keyframes reveal {
+            from { opacity: 0; transform: translateY(30px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            animation: reveal 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 16px;
+            background: rgba(59, 130, 246, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 100px;
+            color: var(--primary);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            letter-spacing: -2px;
+            background: linear-gradient(to right, #fff 20%, #64748b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Grille des modules */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 24px;
+            padding: 24px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .card:hover {
+            border-color: rgba(59, 130, 246, 0.4);
+            transform: translateY(-8px);
+            background: rgba(13, 17, 23, 0.9);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .module-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .coeff-pill {
+            padding: 4px 10px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+            font-size: 0.75rem;
+            color: var(--text-dim);
+        }
+
+        .inputs-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .input-box {
+            position: relative;
+        }
+
+        .input-box label {
+            display: block;
+            font-size: 0.7rem;
+            color: var(--text-dim);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 12px;
+            color: #fff;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        .module-footer {
+            margin-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .module-avg-label { font-size: 0.8rem; color: var(--text-dim); }
+        .module-avg-value { 
+            font-weight: 700; 
+            color: var(--secondary);
+            font-size: 1.2rem;
+        }
+
+        /* Zone de résultat Finale */
+        .floating-result {
+            position: sticky;
+            bottom: 30px;
+            background: rgba(59, 130, 246, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 30px;
+            padding: 25px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 800px;
+            margin: 0 auto;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        .score-title { font-size: 0.9rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; }
+        .score-number { font-size: 3rem; font-weight: 800; color: #fff; }
+
+        .btn-calculate {
+            background: #fff;
+            color: #000;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-calculate:hover {
+            transform: scale(1.05);
+            background: var(--secondary);
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .grid { grid-template-columns: 1fr; }
+            .floating-result { flex-direction: column; gap: 20px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <span class="badge">Espace Étudiant 2025</span>
+        <h1>Dental Calculater</h1>
+        <p style="color: var(--text-dim); margin-top: 10px;">Faculté De Médecine Dentaire -Tlemcen-</p>
+    </header>
+
+    <div id="modules-grid" class="grid">
+        </div>
+
+    <div class="floating-result">
+        <div>
+            <p class="score-title">Moyenne Générale</p>
+            <div id="final-score" class="score-number">00.00</div>
+        </div>
+        <button class="btn-calculate" onclick="calculateGlobal()">Analyser les résultats</button>
+    </div>
+</div>
+
+<script>
+    const data = [
+        { n: "Prothèse", c: 5, type: "EMD_TP" },
+        { n: "O.C.E", c: 5, type: "EMD_TP" },
+        { n: "Anatomie Humaine", c: 4, type: "EMD_TP" },
+        { n: "Anatomie Dentaire", c: 3, type: "EMD_TP" },
+        { n: "O.D.F", c: 3, type: "SINGLE" },
+        { n: "Histologie", c: 2, type: "EMD_TD" },
+        { n: "Microbiologie", c: 2, type: "SINGLE" },
+        { n: "Biomatériaux", c: 2, type: "SINGLE" },
+        { n: "Hygiène & Prév.", c: 1, type: "SINGLE" },
+        { n: "Informatique", c: 1, type: "EMD_TD" }
+    ];
+
+    function init() {
+        const grid = document.getElementById('modules-grid');
+        data.forEach((m, i) => {
+            const isSingle = m.type === "SINGLE";
+            const isTD = m.type === "EMD_TD";
+            
+            grid.innerHTML += `
+                <div class="card">
+                    <div class="card-header">
+                        <span class="module-name">${m.n}</span>
+                        <span class="coeff-pill">Coeff ${m.c}</span>
+                    </div>
+                    <div class="inputs-container" style="${isSingle ? 'grid-template-columns: 1fr' : ''}">
+                        <div class="input-box">
+                            <label>EMD</label>
+                            <input type="number" id="m-${i}-1" step="0.01" placeholder="0.00" oninput="calcMod(${i})">
+                        </div>
+                        ${!isSingle ? `
+                        <div class="input-box">
+                            <label>${isTD ? 'TD' : 'TP'}</label>
+                            <input type="number" id="m-${i}-2" step="0.01" placeholder="0.00" oninput="calcMod(${i})">
+                        </div>` : ''}
+                    </div>
+                    <div class="module-footer">
+                        <span class="module-avg-label">Moyenne Module</span>
+                        <span class="module-avg-value" id="val-${i}">0.00</span>
+                    </div>
+                </div>
+            `;
+        });
+    }
+
+    function calcMod(i) {
+        const m = data[i];
+        const v1 = parseFloat(document.getElementById(`m-${i}-1`).value) || 0;
+        let moy = 0;
+
+        if (m.type === "EMD_TP") {
+            const v2 = parseFloat(document.getElementById(`m-${i}-2`).value) || 0;
+            moy = (v1 + (v2 * 2)) / 3;
+        } else if (m.type === "EMD_TD") {
+            const v2 = parseFloat(document.getElementById(`m-${i}-2`).value) || 0;
+            moy = (v1 + v2) / 2;
+        } else {
+            moy = v1;
+        }
+
+        const el = document.getElementById(`val-${i}`);
+        el.innerText = moy.toFixed(2);
+        el.style.color = moy >= 10 ? '#2dd4bf' : '#fb7185';
+        return moy;
+    }
+
+    function calculateGlobal() {
+        let totalPoints = 0;
+        let totalCoeffs = 0;
+
+        data.forEach((m, i) => {
+            totalPoints += calcMod(i) * m.c;
+            totalCoeffs += m.c;
+        });
+
+        const final = totalPoints / totalCoeffs;
+        const scoreEl = document.getElementById('final-score');
+        
+        // Animation de compteur
+        let start = 0;
+        const duration = 1000;
+        const startTime = performance.now();
+
+        function animate(currentTime) {
+            const elapsed = currentTime - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const currentScore = progress * final;
+            scoreEl.innerText = currentScore.toFixed(2);
+            if (progress < 1) requestAnimationFrame(animate);
+        }
+        
+        requestAnimationFrame(animate);
+    }
+
+    init();
+</script>
+
+</body>
+</html>
